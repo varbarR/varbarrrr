@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Образовательный веб-ресурс по изучению SQL для студентов СПО</title>
+  
+  <!-- Подключение шрифтов Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Иконки FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Таблицы стилей проекта -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- БОКОВОЕ МЕНЮ (SIDEBAR) -->
+    <aside class="app-sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <i class="fas fa-database"></i>
+        </div>
+        <div class="logo-text">
+          <h2>Основы SQL</h2>
+          <span>Курс для СПО (09.02.07)</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <div class="menu-section-title">Навигация</div>
+        <ul class="menu-list">
+          <li>
+            <a href="#home" class="menu-item-link active">
+              <i class="fas fa-chart-line"></i>
+              <span class="menu-item-text">Панель обучения</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sandbox" class="menu-item-link">
+              <i class="fas fa-terminal"></i>
+              <span class="menu-item-text">SQL Песочница</span>
+            </a>
+          </li>
+          <li>
+            <a href="#profile" class="menu-item-link">
+              <i class="fas fa-user-graduate"></i>
+              <span class="menu-item-text">Мой профиль</span>
+            </a>
+          </li>
+        </ul>
+        
+        <div class="menu-section-title">Темы курса (21)</div>
+        <ul class="menu-list" id="sidebar-topics-list">
+          <!-- Генерируется динамически через js/app.js -->
+        </ul>
+      </nav>
+      
+      <!-- Карточка автора внизу сайдбара -->
+      <div class="sidebar-footer">
+        <div class="author-badge">
+          <div class="author-avatar">СПО</div>
+          <div class="author-info">
+            <h5>ВКР / Практика</h5>
+            <p>Студент гр. ИП-21-1</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- ГЛАВНАЯ СЕКЦИЯ (MAIN) -->
+    <main class="app-main">
+      
+      <!-- ШАПКА (HEADER) -->
+      <header class="app-header">
+        <button class="menu-mobile-toggle" id="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Поиск -->
+        <div class="header-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="search-input" class="form-control" placeholder="Поиск по теории (например: JOIN, индексы)...">
+        </div>
+        
+        <!-- Блок действий -->
+        <div class="header-actions">
+          
+          <!-- Прогресс бар в шапке -->
+          <div class="header-progress-block">
+            <span class="progress-header-label">Прогресс курса: <strong id="header-progress-percent-label">0%</strong></span>
+            <div class="progress-header-bar-outer">
+              <div class="progress-header-bar-inner" id="header-progress-bar-inner"></div>
+            </div>
+          </div>
+          
+          <!-- Кнопка темы -->
+          <button class="theme-toggle-btn" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+          </button>
+          
+        </div>
+      </header>
+      
+      <!-- КОНТЕНТНЫЙ БЛОК (PAGE CONTENT) -->
+      <section class="page-content-wrapper" id="app-content">
+        <!-- Контент динамически инжектируется через js/modules/router.js -->
+      </section>
+      
+      <!-- ПОДВАЛ (FOOTER) -->
+      <footer class="app-footer">
+        <div>
+          <span>© 2026 Учебный ресурс по SQL. Разработано в рамках производственной практики СПО.</span>
+        </div>
+        <div class="footer-links">
+          <span>Специальность 09.02.07</span>
+          <a href="#profile"><i class="fas fa-medal"></i> Сертификат</a>
+        </div>
+      </footer>
+      
+    </main>
+    
+  </div>
+
+  <!-- Главный скрипт инициализации -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

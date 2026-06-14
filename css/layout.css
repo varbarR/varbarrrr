@@ -1,0 +1,305 @@
+/**
+ * Стили разметки (Layout) для проекта "Основы SQL для СПО".
+ * Описывает структуру сетки, шапку, боковое меню и основные контейнеры.
+ */
+
+/* Главный контейнер всего приложения */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: row;
+}
+
+/* --- БОКОВОЙ САЙДБАР (SIDEBAR) --- */
+.app-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  transition: transform var(--transition-normal);
+}
+
+.sidebar-logo {
+  height: var(--header-height);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo-icon {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.logo-text h2 {
+  font-size: 1.15rem;
+  margin: 0;
+  border: none;
+  padding: 0;
+  letter-spacing: -0.5px;
+}
+
+.logo-text span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+/* Навигационное меню в сайдбаре */
+.sidebar-menu {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 0.75rem;
+}
+
+.menu-section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  padding: 0.5rem 0.75rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  color: var(--text-secondary);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  margin-bottom: 0.15rem;
+}
+
+.menu-item-link i {
+  width: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.menu-item-link:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.menu-item-link.active {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.menu-item-link.active i {
+  color: var(--primary-color);
+}
+
+/* Дополнительные индикаторы прогресса в меню */
+.menu-topic-status {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.menu-topic-status.completed {
+  color: var(--success-color);
+}
+
+.menu-topic-status.pending {
+  color: var(--text-muted);
+}
+
+/* Подвал сайдбара с инфо об авторе */
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.author-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.author-avatar {
+  background: var(--accent-color);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.author-info h5 {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.author-info p {
+  font-size: 0.7rem;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* --- ГЛАВНАЯ СЕКЦИЯ КОНТЕНТА (MAIN CONTENT) --- */
+.app-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* предотвращает переполнение flex */
+}
+
+/* --- ВЕРХНЯЯ ШАПКА (HEADER) --- */
+.app-header {
+  height: var(--header-height);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+/* Поиск по материалам */
+.header-search {
+  flex: 0 1 400px;
+  position: relative;
+}
+
+.header-search i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.header-search input {
+  width: 100%;
+  padding-left: 36px;
+}
+
+/* Правая панель действий в шапке */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Прогресс-бар курса в шапке */
+.header-progress-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.8rem;
+  gap: 0.25rem;
+}
+
+.progress-header-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.progress-header-bar-outer {
+  width: 120px;
+  height: 6px;
+  background-color: var(--border-color);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-header-bar-inner {
+  height: 100%;
+  background-color: var(--success-color);
+  width: 0%;
+  transition: width var(--transition-normal);
+}
+
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Кнопка открытия бокового меню на мобильных устройствах */
+.menu-mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* --- КОНТЕНТНЫЙ БЛОК (PAGE CONTENT) --- */
+.page-content-wrapper {
+  padding: 2.5rem 2rem;
+  flex: 1;
+}
+
+/* --- ПОДВАЛ (FOOTER) --- */
+.app-footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}

@@ -1,0 +1,145 @@
+/**
+ * Медиа-запросы (Responsive CSS) для адаптивной верстки проекта "Основы SQL для СПО".
+ */
+
+@media (max-width: 1200px) {
+  .sandbox-grid {
+    grid-template-columns: 240px 1fr;
+  }
+  .sandbox-sidebar-tasks {
+    grid-column: 1 / -1; /* Переносим задания вниз на средних экранах */
+    height: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  /* Сворачиваем сайдбар на мобильных */
+  .app-sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  /* Показываем кнопку гамбургера */
+  .menu-mobile-toggle {
+    display: block;
+    margin-right: 1rem;
+  }
+
+  .app-header {
+    padding: 0 1rem;
+    justify-content: flex-start;
+  }
+
+  .header-search {
+    flex: 1;
+    margin-right: 1rem;
+  }
+
+  .header-actions {
+    gap: 1rem;
+  }
+
+  .header-progress-block {
+    display: none; /* скрываем из шапки мелкий прогресс на мобильных */
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sandbox-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sandbox-sidebar-schema {
+    grid-column: 1 / -1;
+    height: 300px;
+  }
+
+  .page-content-wrapper {
+    padding: 1.5rem 1rem;
+  }
+
+  .home-hero-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .home-hero-card h1 {
+    font-size: 1.85rem;
+  }
+
+  .home-hero-card p {
+    font-size: 1rem;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .topic-tabs-nav {
+    gap: 0.5rem;
+  }
+
+  .topic-tab-btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .test-card {
+    padding: 1rem;
+  }
+
+  .certificate-frame {
+    padding: 1.5rem;
+  }
+
+  .cert-title {
+    font-size: 1.75rem;
+  }
+
+  .cert-student-name {
+    font-size: 1.35rem;
+  }
+
+  .cert-body {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .editor-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .editor-shortcuts {
+    display: none;
+  }
+
+  .editor-footer {
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+
+  .editor-footer .btn {
+    flex: 1;
+  }
+  
+  .topic-meta-badges {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
